@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoParts - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .floating-label-group {
+            position: relative;
+        }
+        .floating-label {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            background: white;
+            padding: 0 4px;
+        }
+        .floating-label-group input:focus ~ .floating-label,
+        .floating-label-group input.has-value ~ .floating-label {
+            top: 0;
+            font-size: 0.7rem;
+            color: #3b82f6;
+        }
+        .floating-label-group input:focus ~ .floating-label {
+            color: #3b82f6;
+        }
+        .error-message {
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-4xl mx-auto bg-white rounded-lg shadow-xl overflow-hidden">
+        <div class="flex flex-col md:flex-row">
+            <!-- Left Section - Logo -->
+            <div class="w-full md:w-1/2 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center p-6">
+                <div class="text-center">
+                    <div class="mb-4">
+                        <svg class="w-16 h-16 mx-auto text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white mb-1">MotoParts</h1>
+                    <p class="text-blue-100 text-sm">Your trusted parts management system</p>
+                </div>
+            </div>
+
+            <!-- Right Section - Login Form -->
+            <div class="w-full md:w-1/2 flex items-center justify-center p-6 md:p-8">
+                <div class="w-full max-w-sm">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-1">Welcome Back</h2>
+                    <p class="text-gray-600 mb-6 text-sm">Please login to your account</p>
+
+                    <form id="loginForm" class="space-y-4">
+                        <!-- Username Field -->
+                        <div class="floating-label-group">
+                            <div class="relative">
+                                <input 
+                                    type="text" 
+                                    id="username" 
+                                    name="username"
+                                    placeholder=" "
+                                    class="w-full px-3 py-2.5 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors text-sm"
+                                    autocomplete="username"
+                                />
+                                <label for="username" class="floating-label text-sm">Username</label>
+                            </div>
+                            <div id="usernameError" class="error-message text-red-500 text-xs mt-1">
+                                Username is required
+                            </div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="floating-label-group">
+                            <div class="relative">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password"
+                                    placeholder=" "
+                                    class="w-full px-3 py-2.5 pr-10 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors text-sm"
+                                    autocomplete="current-password"
+                                />
+                                <label for="password" class="floating-label text-sm">Password</label>
+                                <button 
+                                    type="button" 
+                                    id="togglePassword"
+                                    class="absolute right-2.5 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
+                                    aria-label="Toggle password visibility"
+                                >
+                                    <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                    <svg id="eyeOffIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="passwordError" class="error-message text-red-500 text-xs mt-1">
+                                Password is required
+                            </div>
+                        </div>
+
+                        <!-- Having a problem signing in? -->
+                        <div>
+                            <button 
+                                type="button" 
+                                onclick="window.location.href='/forgotpass'"
+                                class="text-sm text-blue-600 hover:text-blue-700 hover:underline focus:outline-none transition-colors"
+                            >
+                                Having a problem signing in?
+                            </button>
+                        </div>
+
+                        <!-- Login Button -->
+                        <button 
+                            type="submit" 
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-sm"
+                        >
+                            Login
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password toggle functionality
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const eyeOffIcon = document.getElementById('eyeOffIcon');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            if (type === 'text') {
+                eyeIcon.classList.add('hidden');
+                eyeOffIcon.classList.remove('hidden');
+            } else {
+                eyeIcon.classList.remove('hidden');
+                eyeOffIcon.classList.add('hidden');
+            }
+        });
+
+        // Form validation
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const usernameError = document.getElementById('usernameError');
+        const passwordError = document.getElementById('passwordError');
+
+        // Handle floating label position
+        function updateLabelPosition(input) {
+            const hasValue = input.value.trim().length > 0;
+            if (hasValue) {
+                input.classList.add('has-value');
+            } else {
+                input.classList.remove('has-value');
+            }
+        }
+
+        // Initialize label positions on page load
+        updateLabelPosition(usernameInput);
+        updateLabelPosition(passwordInput);
+
+        // Update label position on input for both fields
+        usernameInput.addEventListener('input', () => updateLabelPosition(usernameInput));
+        usernameInput.addEventListener('blur', () => updateLabelPosition(usernameInput));
+        passwordInput.addEventListener('input', () => updateLabelPosition(passwordInput));
+        passwordInput.addEventListener('blur', () => updateLabelPosition(passwordInput));
+
+        // Real-time validation
+        usernameInput.addEventListener('blur', validateUsername);
+        passwordInput.addEventListener('blur', validatePassword);
+
+        function validateUsername() {
+            const username = usernameInput.value.trim();
+            if (!username) {
+                usernameError.textContent = 'Username is required';
+                usernameError.classList.add('show');
+                usernameInput.classList.add('border-red-500');
+                usernameInput.classList.remove('border-gray-300');
+                return false;
+            }
+            usernameError.classList.remove('show');
+            usernameInput.classList.remove('border-red-500');
+            usernameInput.classList.add('border-gray-300');
+            return true;
+        }
+
+        function validatePassword() {
+            const password = passwordInput.value.trim();
+            if (!password) {
+                passwordError.textContent = 'Password is required';
+                passwordError.classList.add('show');
+                passwordInput.classList.add('border-red-500');
+                passwordInput.classList.remove('border-gray-300');
+                return false;
+            }
+            passwordError.classList.remove('show');
+            passwordInput.classList.remove('border-red-500');
+            passwordInput.classList.add('border-gray-300');
+            return true;
+        }
+
+        // Form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const isUsernameValid = validateUsername();
+            const isPasswordValid = validatePassword();
+
+            if (!isUsernameValid || !isPasswordValid) {
+                return;
+            }
+
+            // If validation passes, you can submit the form
+            // For now, we'll just log it - you can add your actual login logic here
+            const formData = {
+                username: usernameInput.value.trim(),
+                password: passwordInput.value
+            };
+
+            console.log('Login attempt:', formData);
+            
+            // TODO: Add actual login API call here
+            // Example:
+            // fetch('/api/login', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(formData)
+            // })
+            // .then(response => response.json())
+            // .then(data => {
+            //     if (data.success) {
+            //         window.location.href = '/dashboard';
+            //     } else {
+            //         usernameError.textContent = data.message || 'Invalid username or password';
+            //         passwordError.textContent = data.message || 'Invalid username or password';
+            //         usernameError.classList.add('show');
+            //         passwordError.classList.add('show');
+            //     }
+            // });
+        });
+    </script>
+</body>
+</html>
+

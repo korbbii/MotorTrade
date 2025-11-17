@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoParts - Forgot Password</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .floating-label-group {
+            position: relative;
+        }
+        .floating-label {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            background: white;
+            padding: 0 4px;
+        }
+        .floating-label-group input:focus ~ .floating-label,
+        .floating-label-group input.has-value ~ .floating-label {
+            top: 0;
+            font-size: 0.7rem;
+            color: #3b82f6;
+        }
+        .floating-label-group input:focus ~ .floating-label {
+            color: #3b82f6;
+        }
+        .error-message {
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
+        #passwordField {
+            display: none;
+        }
+        #passwordField.show {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-md mx-auto bg-white rounded-lg shadow-xl overflow-hidden p-8">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Forgot Password</h2>
+            <p class="text-gray-600 text-sm">Please verify your identity to retrieve your password</p>
+        </div>
+
+        <form id="forgotPassForm" class="space-y-4">
+            <!-- Selection: Name or Username -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Verify using:</label>
+                <div class="flex gap-4">
+                    <label class="flex items-center">
+                        <input 
+                            type="radio" 
+                            name="verifyType" 
+                            value="name" 
+                            checked
+                            class="mr-2 text-blue-600 focus:ring-blue-500"
+                            id="verifyName"
+                        />
+                        <span class="text-sm text-gray-700">Name</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input 
+                            type="radio" 
+                            name="verifyType" 
+                            value="username"
+                            class="mr-2 text-blue-600 focus:ring-blue-500"
+                            id="verifyUsername"
+                        />
+                        <span class="text-sm text-gray-700">Username</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Input Field (Name or Username) -->
+            <div class="floating-label-group">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="verifyInput" 
+                        name="verifyInput"
+                        placeholder=" "
+                        class="w-full px-3 py-2.5 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors text-sm"
+                    />
+                    <label for="verifyInput" class="floating-label text-sm" id="verifyLabel">Name</label>
+                </div>
+                <div id="verifyError" class="error-message text-red-500 text-xs mt-1">
+                    This field is required
+                </div>
+            </div>
+
+            <!-- Verify Button -->
+            <button 
+                type="button" 
+                id="verifyButton"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-sm"
+            >
+                Verify
+            </button>
+
+            <!-- Password Field (Hidden until verified) -->
+            <div id="passwordField" class="space-y-4">
+                <div class="floating-label-group">
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="currentPassword" 
+                            name="currentPassword"
+                            placeholder=" "
+                            readonly
+                            class="w-full px-3 py-2.5 pr-10 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors text-sm bg-gray-50"
+                        />
+                        <label for="currentPassword" class="floating-label text-sm">Current Password</label>
+                        <button 
+                            type="button" 
+                            id="toggleCurrentPassword"
+                            class="absolute right-2.5 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
+                            aria-label="Toggle password visibility"
+                        >
+                            <svg id="eyeIconCurrent" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                            <svg id="eyeOffIconCurrent" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Back to Login -->
+        <div class="mt-6 text-center">
+            <button 
+                type="button" 
+                onclick="window.location.href='/'" 
+                class="text-sm text-blue-600 hover:text-blue-700 hover:underline focus:outline-none transition-colors"
+            >
+                ← Back to Login
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const verifyNameRadio = document.getElementById('verifyName');
+        const verifyUsernameRadio = document.getElementById('verifyUsername');
+        const verifyInput = document.getElementById('verifyInput');
+        const verifyLabel = document.getElementById('verifyLabel');
+        const verifyError = document.getElementById('verifyError');
+        const verifyButton = document.getElementById('verifyButton');
+        const passwordField = document.getElementById('passwordField');
+        const currentPasswordInput = document.getElementById('currentPassword');
+        const toggleCurrentPassword = document.getElementById('toggleCurrentPassword');
+        const eyeIconCurrent = document.getElementById('eyeIconCurrent');
+        const eyeOffIconCurrent = document.getElementById('eyeOffIconCurrent');
+
+        // Update label when radio selection changes
+        verifyNameRadio.addEventListener('change', () => {
+            if (verifyNameRadio.checked) {
+                verifyLabel.textContent = 'Name';
+                verifyInput.value = '';
+                verifyInput.classList.remove('has-value');
+            }
+        });
+
+        verifyUsernameRadio.addEventListener('change', () => {
+            if (verifyUsernameRadio.checked) {
+                verifyLabel.textContent = 'Username';
+                verifyInput.value = '';
+                verifyInput.classList.remove('has-value');
+            }
+        });
+
+        // Handle floating label position
+        function updateLabelPosition(input) {
+            const hasValue = input.value.trim().length > 0;
+            if (hasValue) {
+                input.classList.add('has-value');
+            } else {
+                input.classList.remove('has-value');
+            }
+        }
+
+        // Initialize label positions
+        updateLabelPosition(verifyInput);
+        if (currentPasswordInput.value) {
+            updateLabelPosition(currentPasswordInput);
+        }
+
+        // Update label position on input
+        verifyInput.addEventListener('input', () => updateLabelPosition(verifyInput));
+        verifyInput.addEventListener('blur', () => updateLabelPosition(verifyInput));
+
+        // Toggle current password visibility
+        toggleCurrentPassword.addEventListener('click', () => {
+            const type = currentPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            currentPasswordInput.setAttribute('type', type);
+            
+            if (type === 'text') {
+                eyeIconCurrent.classList.add('hidden');
+                eyeOffIconCurrent.classList.remove('hidden');
+            } else {
+                eyeIconCurrent.classList.remove('hidden');
+                eyeOffIconCurrent.classList.add('hidden');
+            }
+        });
+
+        // Verify button click
+        verifyButton.addEventListener('click', () => {
+            const verifyValue = verifyInput.value.trim();
+            const verifyType = verifyNameRadio.checked ? 'name' : 'username';
+
+            if (!verifyValue) {
+                verifyError.textContent = 'This field is required';
+                verifyError.classList.add('show');
+                verifyInput.classList.add('border-red-500');
+                verifyInput.classList.remove('border-gray-300');
+                return;
+            }
+
+            // Hide error
+            verifyError.classList.remove('show');
+            verifyInput.classList.remove('border-red-500');
+            verifyInput.classList.add('border-gray-300');
+
+            // TODO: Add actual verification API call here to fetch the password
+            // Example API call:
+            // fetch('/api/forgot-password', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({ type: verifyType, value: verifyValue })
+            // })
+            // .then(response => response.json())
+            // .then(data => {
+            //     if (data.success) {
+            //         currentPasswordInput.value = data.password;
+            //         updateLabelPosition(currentPasswordInput);
+            //         passwordField.classList.add('show');
+            //         // Disable form elements
+            //         verifyInput.disabled = true;
+            //         verifyNameRadio.disabled = true;
+            //         verifyUsernameRadio.disabled = true;
+            //         verifyButton.disabled = true;
+            //         verifyButton.textContent = 'Verified ✓';
+            //         verifyButton.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            //         verifyButton.classList.add('bg-gray-400', 'cursor-not-allowed');
+            //     } else {
+            //         verifyError.textContent = data.message || 'Verification failed';
+            //         verifyError.classList.add('show');
+            //     }
+            // });
+            
+            // For now, simulate successful verification and display password
+            console.log('Verifying:', { type: verifyType, value: verifyValue });
+            
+            // Simulate fetching password (replace with actual API call)
+            const mockPassword = 'user123'; // This should come from your API
+            currentPasswordInput.value = mockPassword;
+            updateLabelPosition(currentPasswordInput);
+            
+            // Show password field
+            passwordField.classList.add('show');
+            verifyInput.disabled = true;
+            verifyNameRadio.disabled = true;
+            verifyUsernameRadio.disabled = true;
+            verifyButton.disabled = true;
+            verifyButton.textContent = 'Verified ✓';
+            verifyButton.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            verifyButton.classList.add('bg-gray-400', 'cursor-not-allowed');
+        });
+    </script>
+</body>
+</html>
+
